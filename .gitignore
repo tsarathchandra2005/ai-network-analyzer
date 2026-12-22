@@ -1,0 +1,64 @@
+# environment and caches
+venv/
+__pycache__/
+*.pyc
+.streamlit/
+
+# your captures contain your browsing and your network's addresses: never commit them
+*.csv
+*.pcap
+*.pcapng
+*.report.html
+digest*.html
+
+# the 1 GB CIC-IDS2017 dataset (not yours to redistribute)
+dataset/
+
+# optional: uncomment to keep trained models out of the repo (the models are small, so committing is fine)
+# models/
+
+# your reviews of alerts (contain IP addresses)
+feedback.jsonl
+
+# secrets
+.env
+*.key
+
+# test caches
+.pytest_cache/
+
+# live monitor: rotating captures, alert log (IPs and names), your settings (may hold a webhook URL)
+captures/
+alerts.jsonl
+monitor.toml
+
+# devices the monitor has seen on your network (hardware addresses)
+devices.json
+devices.json.tmp
+
+# downloaded blocklists and your custom list
+intel/
+
+# attack response: state, audit log, incident reports (contain addresses)
+responses.json
+responses.json.tmp
+responses.jsonl
+incidents/
+
+# regular check-ins the monitor has learned (program names and destinations)
+beacons.json
+beacons.json.tmp
+
+# learned usual uploads, learned normal traffic, connection-quality history (all describe your own use)
+uploads.json
+uploads.json.tmp
+normal.npz
+quality.db
+
+# created by "pip install -e ."
+*.egg-info/
+build/
+
+# old model files in pickle format: loading one can run code, so they are not shared
+# (the safe .model.json + .xgb.ubj versions are)
+models/*.joblib

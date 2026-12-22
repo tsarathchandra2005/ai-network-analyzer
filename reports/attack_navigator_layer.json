@@ -1,0 +1,97 @@
+{
+ "name": "Network analyzer: detection lab",
+ "versions": {
+  "layer": "4.5",
+  "navigator": "5.1.0"
+ },
+ "domain": "enterprise-attack",
+ "description": "Simulated attacks over real background traffic (live-20261204-102601.csv). Green: caught, including evasion variants. Amber: caught, but an evasion variant was missed. Red: missed.",
+ "techniques": [
+  {
+   "techniqueID": "T1046",
+   "score": 100,
+   "color": "#5cb85c",
+   "comment": "Port scan of this PC: caught in 31.0 s by port_scan; Slow port scan (1 port / 15 s): caught in 180.4 s by port_scan",
+   "enabled": true
+  },
+  {
+   "techniqueID": "T1018",
+   "score": 50,
+   "color": "#f0ad4e",
+   "comment": "ARP sweep of the LAN: caught in 16.0 s by lan_sweep; Slow ARP sweep (1 host / 3 s): missed",
+   "enabled": true
+  },
+  {
+   "techniqueID": "T1557.002",
+   "score": 100,
+   "color": "#5cb85c",
+   "comment": "ARP spoofing of the router: caught in 15.8 s by arp_conflict",
+   "enabled": true
+  },
+  {
+   "techniqueID": "T1200",
+   "score": 100,
+   "color": "#5cb85c",
+   "comment": "Unknown device joins the network: caught in 105.8 s by new_device",
+   "enabled": true
+  },
+  {
+   "techniqueID": "T1071.004",
+   "score": 50,
+   "color": "#f0ad4e",
+   "comment": "Data hidden in DNS lookups: caught in 15.9 s by dns_tunnel; Low-and-slow DNS tunnel (15 names / 5 min): missed",
+   "enabled": true
+  },
+  {
+   "techniqueID": "T1071.001",
+   "score": 50,
+   "color": "#f0ad4e",
+   "comment": "Malware checking in every 30 s: caught in 150.5 s by new_beacon; Beacon with 50% random jitter: missed",
+   "enabled": true
+  },
+  {
+   "techniqueID": "T1048",
+   "score": 50,
+   "color": "#f0ad4e",
+   "comment": "80 MB uploaded to an unknown server: caught in 60.9 s by large_upload; Slow exfiltration (40 MB over 10 min): missed",
+   "enabled": true
+  },
+  {
+   "techniqueID": "T1071",
+   "score": 100,
+   "color": "#5cb85c",
+   "comment": "Connection to a known malicious server: caught in 1.1 s by blocklist",
+   "enabled": true
+  },
+  {
+   "techniqueID": "T1498",
+   "score": 100,
+   "color": "#5cb85c",
+   "comment": "SYN flood from 3 machines: caught in 30.9 s by inbound_flood; SYN flood from 500 machines: caught in 15.9 s by inbound_flood",
+   "enabled": true
+  }
+ ],
+ "gradient": {
+  "colors": [
+   "#d9534f",
+   "#f0ad4e",
+   "#5cb85c"
+  ],
+  "minValue": 0,
+  "maxValue": 100
+ },
+ "legendItems": [
+  {
+   "label": "caught (also evasion variants)",
+   "color": "#5cb85c"
+  },
+  {
+   "label": "caught; an evasion variant missed",
+   "color": "#f0ad4e"
+  },
+  {
+   "label": "missed",
+   "color": "#d9534f"
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+  "best": "RandomForest",
+  "settings": {
+    "cap": 60000,
+    "cap_benign": null,
+    "weights": "balanced",
+    "dropped": [
+      "Destination Port"
+    ]
+  },
+  "models": {
+    "RandomForest": {
+      "macro_f1": 0.6974639460801844,
+      "weighted_f1": 0.9780910184666778,
+      "attack_detection_rate": 0.997363216875412,
+      "false_positive_rate": 0.042489079165996674,
+      "by_confidence": [
+        {
+          "min_confidence": 0.5,
+          "attack_detection_rate": 0.9967432589383809,
+          "false_positive_rate": 0.037710376802272606,
+          "false_alarms": 22514
+        },
+        {
+          "min_confidence": 0.7,
+          "attack_detection_rate": 0.9945851775120068,
+          "false_positive_rate": 0.029918395240392345,
+          "false_alarms": 17862
+        },
+        {
+          "min_confidence": 0.8,
+          "attack_detection_rate": 0.9928665599397307,
+          "false_positive_rate": 0.025869981776277,
+          "false_alarms": 15445
+        },
+        {
+          "min_confidence": 0.9,
+          "attack_detection_rate": 0.9883934457105189,
+          "false_positive_rate": 0.016707871040360187,
+          "false_alarms": 9975
+        },
+        {
+          "min_confidence": 0.95,
+          "attack_detection_rate": 0.9815346705590609,
+          "false_positive_rate": 0.005622889532079112,
+          "false_alarms": 3357
+        }
+      ]
+    },
+    "XGBoost": {
+      "macro_f1": 0.661380653138945,
+      "weighted_f1": 0.9734007907540421,
+      "attack_detection_rate": 0.9977477477477478,
+      "false_positive_rate": 0.052155357238569976,
+      "by_confidence": [
+        {
+          "min_confidence": 0.5,
+          "attack_detection_rate": 0.9977006623348087,
+          "false_positive_rate": 0.04586080291579568,
+          "false_alarms": 27380
+        },
+        {
+          "min_confidence": 0.7,
+          "attack_detection_rate": 0.9963901183413378,
+          "false_positive_rate": 0.03339564238623573,
+          "false_alarms": 19938
+        },
+        {
+          "min_confidence": 0.8,
+          "attack_detection_rate": 0.995385629531971,
+          "false_positive_rate": 0.028446092619392186,
+          "false_alarms": 16983
+        },
+        {
+          "min_confidence": 0.9,
+          "attack_detection_rate": 0.9931176821420724,
+          "false_positive_rate": 0.021692595272551858,
+          "false_alarms": 12951
+        },
+        {
+          "min_confidence": 0.95,
+          "attack_detection_rate": 0.9901356059892645,
+          "false_positive_rate": 0.009582529345553948,
+          "false_alarms": 5721
+        }
+      ]
+    }
+  },
+  "classes": [
+    "BENIGN",
+    "Bot",
+    "BruteForce",
+    "DDoS",
+    "DoS",
+    "Other",
+    "PortScan",
+    "WebAttack"
+  ],
+  "train_flows": 249222,
+  "test_flows": 724452,
+  "class_counts": {
+    "BENIGN": 1990078,
+    "DoS": 192880,
+    "DDoS": 128013,
+    "PortScan": 90694,
+    "BruteForce": 9084,
+    "WebAttack": 2099,
+    "Bot": 1944,
+    "Other": 47
+  }
+}

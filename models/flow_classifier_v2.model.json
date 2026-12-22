@@ -1,0 +1,287 @@
+{
+ "model_name": "XGBoost (adapted)",
+ "classes": [
+  "BENIGN",
+  "Bot",
+  "BruteForce",
+  "DDoS",
+  "DoS",
+  "PortScan",
+  "WebAttack"
+ ],
+ "features": [
+  "Destination Port",
+  "Flow Duration",
+  "Total Fwd Packets",
+  "Total Backward Packets",
+  "Total Length of Fwd Packets",
+  "Total Length of Bwd Packets",
+  "Fwd Packet Length Max",
+  "Fwd Packet Length Min",
+  "Fwd Packet Length Mean",
+  "Fwd Packet Length Std",
+  "Bwd Packet Length Max",
+  "Bwd Packet Length Min",
+  "Bwd Packet Length Mean",
+  "Bwd Packet Length Std",
+  "Flow Bytes/s",
+  "Flow Packets/s",
+  "Flow IAT Mean",
+  "Flow IAT Std",
+  "Flow IAT Max",
+  "Flow IAT Min"
+ ],
+ "metrics": {
+  "flows": 1873339,
+  "attack_detection_rate": 0.9993249416716973,
+  "false_positive_rate": 0.006365097602260575,
+  "false_alarms": 8803,
+  "macro_f1": 0.8895213954556268,
+  "per_class_detection": {
+   "Bot": 0.9988578216374269,
+   "BruteForce": 0.9999030757301628,
+   "DDoS": 0.9994092758460278,
+   "DoS": 0.9991856817129828,
+   "PortScan": 0.9998162305204351,
+   "WebAttack": 0.9794520547945206
+  },
+  "at_confidence_0.9": {
+   "attack_detection_rate": 0.9114674258863454,
+   "false_positive_rate": 0.002193764185534316
+  }
+ },
+ "all_metrics": {
+  "settings": {
+   "cic2017": "dataset\\MachineLearningCVE",
+   "cic2018": "dataset\\CSE-CIC-IDS2018",
+   "benign_2018_share": 0.25,
+   "cap": 150000,
+   "own_weight": 20.0,
+   "drop_families": [
+    "Other"
+   ],
+   "tag": "v2",
+   "seed": 42,
+   "install": false
+  },
+  "classes": [
+   "BENIGN",
+   "Bot",
+   "BruteForce",
+   "DDoS",
+   "DoS",
+   "PortScan",
+   "WebAttack"
+  ],
+  "cross_2017_to_2018": {
+   "flows": 1149289,
+   "attack_detection_rate": 0.43955053826844814,
+   "false_positive_rate": 0.02558350691662661,
+   "false_alarms": 20118,
+   "macro_f1": 0.41914495797443246,
+   "per_class_detection": {
+    "Bot": 0.9606649225568958,
+    "BruteForce": 0.9710206539837744,
+    "DDoS": 0.3513572811357281,
+    "DoS": 0.1509225406002891,
+    "WebAttack": 0.2903225806451613
+   },
+   "at_confidence_0.9": {
+    "attack_detection_rate": 0.32870057835959693,
+    "false_positive_rate": 0.020158552124583208
+   }
+  },
+  "cross_2018_to_2017": {
+   "flows": 724050,
+   "attack_detection_rate": 0.2996036262313096,
+   "false_positive_rate": 0.01814814504437312,
+   "false_alarms": 10828,
+   "macro_f1": 0.4130476465277344,
+   "per_class_detection": {
+    "Bot": 0.660377358490566,
+    "BruteForce": 0.3478899082568807,
+    "DDoS": 0.6822726799291741,
+    "DoS": 0.18148192958501133,
+    "PortScan": 0.0038959129667744783,
+    "WebAttack": 0.04777070063694268
+   },
+   "at_confidence_0.9": {
+    "attack_detection_rate": 0.143189042816216,
+    "false_positive_rate": 0.00835505199909494
+   }
+  },
+  "combined": {
+   "all": {
+    "flows": 1873339,
+    "attack_detection_rate": 0.9993249416716973,
+    "false_positive_rate": 0.006365097602260575,
+    "false_alarms": 8803,
+    "macro_f1": 0.8895213954556268,
+    "per_class_detection": {
+     "Bot": 0.9988578216374269,
+     "BruteForce": 0.9999030757301628,
+     "DDoS": 0.9994092758460278,
+     "DoS": 0.9991856817129828,
+     "PortScan": 0.9998162305204351,
+     "WebAttack": 0.9794520547945206
+    },
+    "at_confidence_0.9": {
+     "attack_detection_rate": 0.9114674258863454,
+     "false_positive_rate": 0.002193764185534316
+    }
+   },
+   "2017": {
+    "flows": 724050,
+    "attack_detection_rate": 0.9989560849260233,
+    "false_positive_rate": 0.009734431697240403,
+    "false_alarms": 5808,
+    "macro_f1": 0.8351180850094643,
+    "per_class_detection": {
+     "Bot": 0.9176672384219554,
+     "BruteForce": 0.9992660550458715,
+     "DDoS": 0.999479220914488,
+     "DoS": 0.9991703683218971,
+     "PortScan": 0.9998162305204351,
+     "WebAttack": 0.9840764331210191
+    },
+    "at_confidence_0.9": {
+     "attack_detection_rate": 0.9930457988305011,
+     "false_positive_rate": 0.003311852106361404
+    }
+   },
+   "2018": {
+    "flows": 1149289,
+    "attack_detection_rate": 0.999454429727518,
+    "false_positive_rate": 0.003808659072238627,
+    "false_alarms": 2995,
+    "macro_f1": 0.7197873114772342,
+    "per_class_detection": {
+     "Bot": 0.9999536962007732,
+     "BruteForce": 0.9999645729266305,
+     "DDoS": 0.999397719939772,
+     "DoS": 0.9992007482356943,
+     "WebAttack": 0.967741935483871
+    },
+    "at_confidence_0.9": {
+     "attack_detection_rate": 0.8828291400655235,
+     "false_positive_rate": 0.0013454294819460657
+    }
+   }
+  },
+  "current_model": {
+   "all": {
+    "flows": 1873339,
+    "attack_detection_rate": 0.5924544386614674,
+    "false_positive_rate": 0.020641195189336888,
+    "false_alarms": 28547,
+    "macro_f1": 0.5960978754717061,
+    "per_class_detection": {
+     "Bot": 0.9645696271929824,
+     "BruteForce": 0.974735073662445,
+     "DDoS": 0.45538555827124577,
+     "DoS": 0.5729543467452984,
+     "PortScan": 0.9999264922081741,
+     "WebAttack": 0.8116438356164384
+    },
+    "at_confidence_0.9": {
+     "attack_detection_rate": 0.5447272030151246,
+     "false_positive_rate": 0.014111962956187623
+    }
+   },
+   "2017": {
+    "flows": 724050,
+    "attack_detection_rate": 0.9995683057964758,
+    "false_positive_rate": 0.011789254917077994,
+    "false_alarms": 7034,
+    "macro_f1": 0.7070051364716697,
+    "per_class_detection": {
+     "Bot": 0.9948542024013722,
+     "BruteForce": 0.9996330275229358,
+     "DDoS": 0.9995833767315905,
+     "DoS": 0.9994814802011857,
+     "PortScan": 0.9999264922081741,
+     "WebAttack": 0.9952229299363057
+    },
+    "at_confidence_0.9": {
+     "attack_detection_rate": 0.9957144539068326,
+     "false_positive_rate": 0.006751083139890555
+    }
+   },
+   "2018": {
+    "flows": 1149289,
+    "attack_detection_rate": 0.44953612749811944,
+    "false_positive_rate": 0.02735749002372941,
+    "false_alarms": 21513,
+    "macro_f1": 0.4197881768248101,
+    "per_class_detection": {
+     "Bot": 0.9641608593985137,
+     "BruteForce": 0.9723314556984447,
+     "DDoS": 0.36547644654764466,
+     "DoS": 0.153303290536519,
+     "WebAttack": 0.3467741935483871
+    },
+    "at_confidence_0.9": {
+     "attack_detection_rate": 0.38640703399894744,
+     "false_positive_rate": 0.01969693501499302
+    }
+   }
+  },
+  "own_current": {
+   "flows": 1915,
+   "flagged": 1,
+   "rate": 0.0005221932114882506
+  },
+  "own_combined": {
+   "flows": 1915,
+   "flagged": 0,
+   "rate": 0.0
+  },
+  "adapt": {
+   "held_out_captures": [
+    "live-20261130-112439.csv",
+    "live-20261202-233138.csv",
+    "live-20261203-231455.csv",
+    "live-20261203-232433.csv",
+    "live-20261204-105533.csv",
+    "test3.csv"
+   ],
+   "own_train_flows": 1670,
+   "own_test_flows": 245,
+   "combined_on_held_out": {
+    "flows": 245,
+    "flagged": 0,
+    "rate": 0.0
+   },
+   "adapted_on_held_out": {
+    "flows": 245,
+    "flagged": 0,
+    "rate": 0.0
+   },
+   "adapted_benchmark": {
+    "flows": 1873339,
+    "attack_detection_rate": 0.9993432967319835,
+    "false_positive_rate": 0.0064909100506069725,
+    "false_alarms": 8977,
+    "macro_f1": 0.8863995965166543,
+    "per_class_detection": {
+     "Bot": 0.9987892909356725,
+     "BruteForce": 0.9998384595502714,
+     "DDoS": 0.9994535801575757,
+     "DoS": 0.9991942534844251,
+     "PortScan": 0.9998162305204351,
+     "WebAttack": 0.980593607305936
+    },
+    "at_confidence_0.9": {
+     "attack_detection_rate": 0.9191276043791095,
+     "false_positive_rate": 0.0022140098668774148
+    }
+   }
+  }
+ },
+ "trained_flows": 1053631,
+ "test_flows": 1873339,
+ "created": "2026-12-05T11:38:12",
+ "note": "Trained on CIC-IDS2017 + CSE-CIC-IDS2018 + your own normal traffic. See reports/v2.",
+ "booster_file": "flow_classifier_v2.xgb.ubj",
+ "format": "xgboost-ubj + json"
+}

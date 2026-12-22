@@ -1,0 +1,162 @@
+{
+ "model_name": "XGBoost",
+ "classes": [
+  "BENIGN",
+  "Bot",
+  "BruteForce",
+  "DDoS",
+  "DoS",
+  "Other",
+  "PortScan",
+  "WebAttack"
+ ],
+ "features": [
+  "Destination Port",
+  "Flow Duration",
+  "Total Fwd Packets",
+  "Total Backward Packets",
+  "Total Length of Fwd Packets",
+  "Total Length of Bwd Packets",
+  "Fwd Packet Length Max",
+  "Fwd Packet Length Min",
+  "Fwd Packet Length Mean",
+  "Fwd Packet Length Std",
+  "Bwd Packet Length Max",
+  "Bwd Packet Length Min",
+  "Bwd Packet Length Mean",
+  "Bwd Packet Length Std",
+  "Flow Bytes/s",
+  "Flow Packets/s",
+  "Flow IAT Mean",
+  "Flow IAT Std",
+  "Flow IAT Max",
+  "Flow IAT Min",
+  "FIN Flag Count",
+  "SYN Flag Count",
+  "RST Flag Count",
+  "PSH Flag Count",
+  "ACK Flag Count"
+ ],
+ "metrics": {
+  "macro_f1": 0.795234944056525,
+  "weighted_f1": 0.992707224363271,
+  "attack_detection_rate": 0.9995526885770788,
+  "false_positive_rate": 0.011838720051455217,
+  "by_confidence": [
+   {
+    "min_confidence": 0.5,
+    "attack_detection_rate": 0.9994820604576702,
+    "false_positive_rate": 0.011778420968001286,
+    "false_alarms": 7032
+   },
+   {
+    "min_confidence": 0.7,
+    "attack_detection_rate": 0.9988228646765233,
+    "false_positive_rate": 0.01022571956906255,
+    "false_alarms": 6105
+   },
+   {
+    "min_confidence": 0.8,
+    "attack_detection_rate": 0.9979439369683272,
+    "false_positive_rate": 0.008927614300262636,
+    "false_alarms": 5330
+   },
+   {
+    "min_confidence": 0.9,
+    "attack_detection_rate": 0.9961703864142889,
+    "false_positive_rate": 0.006934394597202123,
+    "false_alarms": 4140
+   },
+   {
+    "min_confidence": 0.95,
+    "attack_detection_rate": 0.9941064758137929,
+    "false_positive_rate": 0.005731762877204266,
+    "false_alarms": 3422
+   }
+  ]
+ },
+ "all_metrics": {
+  "RandomForest": {
+   "macro_f1": 0.7717678444157032,
+   "weighted_f1": 0.9891232158574815,
+   "attack_detection_rate": 0.9992937188059139,
+   "false_positive_rate": 0.02026216701506137,
+   "by_confidence": [
+    {
+     "min_confidence": 0.5,
+     "attack_detection_rate": 0.99898766362181,
+     "false_positive_rate": 0.019977421343195582,
+     "false_alarms": 11927
+    },
+    {
+     "min_confidence": 0.7,
+     "attack_detection_rate": 0.9973239790312961,
+     "false_positive_rate": 0.014284182880420217,
+     "false_alarms": 8528
+    },
+    {
+     "min_confidence": 0.8,
+     "attack_detection_rate": 0.99560536145902,
+     "false_positive_rate": 0.008532320308731307,
+     "false_alarms": 5094
+    },
+    {
+     "min_confidence": 0.9,
+     "attack_detection_rate": 0.991430454845089,
+     "false_positive_rate": 0.005039998392024441,
+     "false_alarms": 3009
+    },
+    {
+     "min_confidence": 0.95,
+     "attack_detection_rate": 0.9856703393288759,
+     "false_positive_rate": 0.002896030980329099,
+     "false_alarms": 1729
+    }
+   ]
+  },
+  "XGBoost": {
+   "macro_f1": 0.795234944056525,
+   "weighted_f1": 0.992707224363271,
+   "attack_detection_rate": 0.9995526885770788,
+   "false_positive_rate": 0.011838720051455217,
+   "by_confidence": [
+    {
+     "min_confidence": 0.5,
+     "attack_detection_rate": 0.9994820604576702,
+     "false_positive_rate": 0.011778420968001286,
+     "false_alarms": 7032
+    },
+    {
+     "min_confidence": 0.7,
+     "attack_detection_rate": 0.9988228646765233,
+     "false_positive_rate": 0.01022571956906255,
+     "false_alarms": 6105
+    },
+    {
+     "min_confidence": 0.8,
+     "attack_detection_rate": 0.9979439369683272,
+     "false_positive_rate": 0.008927614300262636,
+     "false_alarms": 5330
+    },
+    {
+     "min_confidence": 0.9,
+     "attack_detection_rate": 0.9961703864142889,
+     "false_positive_rate": 0.006934394597202123,
+     "false_alarms": 4140
+    },
+    {
+     "min_confidence": 0.95,
+     "attack_detection_rate": 0.9941064758137929,
+     "false_positive_rate": 0.005731762877204266,
+     "false_alarms": 3422
+    }
+   ]
+  }
+ },
+ "trained_flows": 249222,
+ "test_flows": 724452,
+ "created": "2026-11-22T12:37:35",
+ "note": "Trained on CIC-IDS2017 with features computed by flows.py. Random split, so scores are optimistic.",
+ "booster_file": "flow_classifier_base.xgb.ubj",
+ "format": "xgboost-ubj + json"
+}

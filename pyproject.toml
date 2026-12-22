@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netanalyzer"
+version = "1.0.0"
+description = "Windows network analyzer and monitor: validated protocol detection, rule-based and ML detection, live alerts and safe attack response"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["scapy", "psutil", "pandas", "numpy", "plotly", "streamlit", "scikit-learn", "xgboost", "joblib",
+                "matplotlib", "anthropic"]
+
+[project.scripts]
+netanalyzer = "cli:main"
+
+[tool.setuptools]
+# the project is a folder of modules (no package directory); exact versions are pinned in requirements.txt
+py-modules = ["cli", "analyzer", "report", "flows", "detector", "train_model", "train_multi", "trust", "feedback",
+              "explain", "monitor", "livecontrol", "lan", "procs", "intel", "safebrowsing", "tcphealth", "beacon",
+              "dnstunnel", "flood", "respond", "check_setup", "dashboard", "bench", "ask", "ja4", "pcapfile",
+              "blindspots", "uploads", "normal", "quality",
+              "digest", "share", "drift", "fastcap", "autostart",
+              "detectlab"]

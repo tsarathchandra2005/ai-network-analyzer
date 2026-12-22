@@ -1,0 +1,13 @@
+# Pinned to the versions the models in models/ were trained and tested with (Python 3.12.10).
+# The .joblib model files are pickles: other scikit-learn / xgboost versions may fail to load them.
+scapy==2.8.0
+psutil==7.2.2
+pandas==3.1.1
+numpy==2.5.5
+plotly==7.1.0
+streamlit==1.67.0
+scikit-learn==1.9.1
+xgboost==3.4.1
+joblib==1.6.0
+matplotlib==3.11.2
+anthropic==2.11.0

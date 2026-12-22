@@ -1,0 +1,97 @@
+# Settings for monitor.py. Copy this file to monitor.toml (which .gitignore keeps private) and edit it:
+#     copy monitor.example.toml monitor.toml
+#     python monitor.py --config monitor.toml
+# Every setting is optional; the values below are the defaults.
+
+[capture]
+iface = ""               # number or name from: python analyzer.py --list-ifaces  ("" = default adapter)
+out_dir = "captures"     # rotating CSV files go here (live-YYYYMMDD-HHMMSS.csv); the dashboard lists them
+rotate_minutes = 60      # start a new file at least this often...
+rotate_mb = 100          # ...or when the file reaches this size
+keep_files = 24          # older files are deleted, so disk use stays bounded (about keep_files x rotate_mb)
+
+[analysis]
+interval = 30            # seconds between analyses
+window = 300             # each analysis looks at this many seconds of recent traffic
+max_packets = 300000     # memory cap for the window
+ml = false               # also run the trained model; alerts only on complete, high-reliability, confident flows
+ml_model = ""            # "" = the default model (models/flow_classifier.model.json, which cannot run code)
+ml_min_confidence = 0.90
+
+[alerts]
+min_level = "WARN"       # INFO, WARN or ERROR. ERROR = connectivity failures, WARN = scans, ping loss, resets
+cooldown_minutes = 30    # the same problem (same rule + same host/name) alerts again only after this
+console = true
+log = "alerts.jsonl"     # read by the dashboard's "Live alerts" tab; contains IPs and names, keep it private
+toast = true             # Windows notification (Windows shows "Windows PowerShell" as the sender)
+toast_rules = "security" # "security": pop up only for scans, sweeps, ARP spoofing, blocklist hits, new devices
+                         # and new beacons; "all": also everyday connection failures
+# Discord or Slack incoming-webhook URL. Treat it like a password: anyone with it can post to your channel.
+# You can also set it in the NETANALYZER_WEBHOOK environment variable instead of this file.
+webhook_url = ""
+webhook_mask_private = true   # replace LAN addresses with <LAN-IP> before sending; public IPs and names are sent
+
+[devices]
+# Every device (MAC address) seen on your network is remembered here; one never seen before raises an alert.
+# The file holds your devices' hardware addresses: .gitignore keeps it private. Name a device by editing its
+# "name". List them with: python monitor.py --devices
+file = "devices.json"
+learn_minutes = 10       # with no file yet, learn quietly this long first (so your own devices don't alert)
+# Devices are named from what they announce (DHCP host names when they join, mDNS, NetBIOS, SSDP). The monitor
+# also asks once every N minutes "who offers services here?" (one standard mDNS query, the same one phones send
+# when you open a cast or print dialog); TVs, printers and Apple devices answer with their names. 0 = only listen.
+ask_names_minutes = 30
+
+[beacons]
+# Regular check-ins: a program contacting the same destination on a timer (how malware fetches commands, but
+# also how chat and sync apps keep connections alive). Your usual ones are learned and kept in this file (it
+# holds program names and destinations: kept out of Git); afterwards a NEW one raises an alert.
+file = "beacons.json"
+learn_minutes = 30       # with no file yet, learn quietly this long first
+
+[uploads]
+# Large uploads (data theft): how much each program normally sends to one internet destination in a check
+# window is learned and kept in this file; afterwards an upload far bigger (and at least min_mb) raises an alert.
+file = "uploads.json"
+learn_minutes = 60
+min_mb = 50
+
+[quality]
+# Connection-quality history (evidence for your internet provider): one row per 5 minutes in this SQLite file.
+# Read it with: python quality.py report     ("" = do not keep a history)
+file = "quality.db"
+
+[intel]
+# Blocklists of known-malicious IPs and domains (Feodo Tracker, Spamhaus DROP, URLhaus, OpenPhish) in intel/.
+# The monitor downloads them when missing or older than a day; only the lists are downloaded, nothing is sent.
+# Add your own entries to intel/custom.txt. Manual update: python intel.py update
+auto_update = true
+# Google Safe Browsing (optional): a free API key from Google Cloud Console ("Safe Browsing API"). Only 4-byte
+# hash prefixes are sent, never site names. Treat the key like a password; this file is kept out of Git.
+# The environment variable GOOGLE_SAFE_BROWSING_KEY works too.
+safebrowsing_key = ""
+
+[response]
+# What to do when an alert fires (respond.py). Every alert of a known type gets an incident folder in incidents/
+# with a report (who, when, owner of the address, what was done) and the packets as evidence.
+#   "off"        nothing
+#   "recommend"  write the report and say exactly which command to run (default)
+#   "auto"       also block attacking addresses in Windows Firewall (needs an Administrator terminal).
+#                Pinning the router's MAC after ARP spoofing is always left to you: a wrong pin cuts the internet.
+mode = "recommend"
+minutes = 60             # every block expires after this; undo any time: python respond.py undo <id> | all
+lookup_owner = true      # ask the internet registries (RDAP) who owns an attacking public IP (sends that IP only)
+remove_on_exit = true    # remove the monitor's blocks when it stops
+never_block = []         # addresses to protect besides this PC, the router, your DNS servers and the allowlist
+pcap_megabytes = 64      # keep the most recent raw packets (this much memory, ~5 min of home traffic) and save
+                         # each incident's packets as evidence.pcap for Wireshark; 0 = do not keep raw packets
+
+[allowlist]
+# A finding is muted when its rule is listed, or when what it is about (its first subject) matches.
+# Run the monitor for a day first, then add what you have checked and know to be fine.
+hosts = []               # IPs or networks, e.g. ["192.168.1.50", "10.0.0.0/8"]
+domains = []             # a name and all its subdomains, e.g. ["events.data.microsoft.com"]
+rules = []               # e.g. ["many_resets", "slow_dns"]. Rules: syn_unanswered, refused, dns_unanswered,
+                         # slow_dns, slow_handshake, port_scan, ping_loss, many_resets, arp_conflict,
+                         # lan_sweep, new_device, blocklist, tcp_retrans, new_beacon, dns_tunnel, inbound_flood,
+                         # ml_alert

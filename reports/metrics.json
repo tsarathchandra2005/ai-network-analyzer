@@ -1,0 +1,39 @@
+{
+  "best": "XGBoost",
+  "models": {
+    "RandomForest": {
+      "macro_f1": 0.7717678444157032,
+      "weighted_f1": 0.9891232158574815,
+      "attack_detection_rate": 0.9992937188059139,
+      "false_positive_rate": 0.02026216701506137
+    },
+    "XGBoost": {
+      "macro_f1": 0.795234944056525,
+      "weighted_f1": 0.992707224363271,
+      "attack_detection_rate": 0.9995526885770788,
+      "false_positive_rate": 0.011838720051455217
+    }
+  },
+  "classes": [
+    "BENIGN",
+    "Bot",
+    "BruteForce",
+    "DDoS",
+    "DoS",
+    "Other",
+    "PortScan",
+    "WebAttack"
+  ],
+  "train_flows": 249222,
+  "test_flows": 724452,
+  "class_counts": {
+    "BENIGN": 1990078,
+    "DoS": 192880,
+    "DDoS": 128013,
+    "PortScan": 90694,
+    "BruteForce": 9084,
+    "WebAttack": 2099,
+    "Bot": 1944,
+    "Other": 47
+  }
+}

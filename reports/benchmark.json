@@ -1,0 +1,31 @@
+{
+  "when": "2026-12-09 19:20",
+  "cpu": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+  "cores": 16,
+  "python": "3.12.10",
+  "capture_packets_per_second": 5574,
+  "checks": [
+    {
+      "packets": 10000,
+      "seconds": 0.46
+    },
+    {
+      "packets": 50000,
+      "seconds": 1.72
+    },
+    {
+      "packets": 100000,
+      "seconds": 3.05
+    },
+    {
+      "packets": 200000,
+      "seconds": 5.58
+    },
+    {
+      "packets": 300000,
+      "seconds": 8.44
+    }
+  ],
+  "peak_memory_mb": 547,
+  "start_memory_mb": 30
+}
