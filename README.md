@@ -29,8 +29,7 @@ tie it together.
 
 **Contents:** [What it does](#what-it-does) · [Quick start](#quick-start-windows) ·
 [Live monitoring](#live-monitoring) · [Detection lab](#detection-lab-does-it-actually-catch-attacks) ·
-[Results](#results) · [Limitations](#limitations) · [Files](#files) · Full write-up from scratch, with every
-mistake and fix: [Network_Analyzer_From_Scratch_v2.pdf](Network_Analyzer_From_Scratch_v2.pdf)
+[Results](#results) · [Limitations](#limitations) · [Files](#files)
 
 ## What it does
 

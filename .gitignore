@@ -62,3 +62,11 @@ build/
 # old model files in pickle format: loading one can run code, so they are not shared
 # (the safe .model.json + .xgb.ubj versions are)
 models/*.joblib
+
+# personal interview-study material (kept private)
+Network_Analyzer_Complete_Guide.pdf
+Interview_Guide_Network_Analyzer.pdf
+docs/interview/
+
+# all PDFs (write-ups and study material) stay on this PC
+*.pdf

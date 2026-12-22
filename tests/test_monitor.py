@@ -1,4 +1,5 @@
 """Live monitor: windowed analysis, de-duplication, allowlist, settle time, file rotation, channels, config."""
+import copy
 import csv
 import json
 import os
@@ -185,7 +186,11 @@ def test_config_file_env_and_typos(tmp_path):
 
 
 def test_example_config_matches_defaults(root):
-    assert monitor.load_config(os.path.join(root, "monitor.example.toml"), env={}) == monitor.DEFAULTS
+    # The example file is written for Windows, where pop-up notifications default to on; elsewhere they default
+    # to off (there is no Windows notification centre), so compare with the Windows defaults on every platform.
+    expected = copy.deepcopy(monitor.DEFAULTS)
+    expected["alerts"]["toast"] = True
+    assert monitor.load_config(os.path.join(root, "monitor.example.toml"), env={}) == expected
 
 
 def test_finished_scan_still_in_window_does_not_realert_after_cooldown():
