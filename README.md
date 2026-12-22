@@ -1,13 +1,36 @@
 # AI-Powered Network Analyzer
 
-A Windows network analyzer written in Python. It captures live traffic, identifies protocols by inspecting
-the packets (not just port numbers), measures latency from capture timestamps, diagnoses common network
-problems, and scores connections with a classifier I trained on the CIC-IDS2017 dataset. A Streamlit
-dashboard ties it together, with optional plain-English explanations from a local or cloud LLM.
+[![tests](https://github.com/tsarathchandra2005/ai-network-analyzer/actions/workflows/tests.yml/badge.svg)](https://github.com/tsarathchandra2005/ai-network-analyzer/actions/workflows/tests.yml)
+![Python 3.12](https://img.shields.io/badge/python-3.12-blue)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
+A home network monitor for Windows, built from scratch in Python. It captures live traffic, recognises
+protocols from the packets themselves, explains why the internet is slow, and watches for attacks: port scans,
+ARP spoofing, unknown devices, malware check-ins (beaconing), data hidden in DNS, data theft and floods. It
+names the program behind each connection, fingerprints TLS clients (JA4), scores flows with an XGBoost model
+trained on two public intrusion datasets, says when that model should not be trusted, and can respond
+(firewall blocks that expire, incident reports with Wireshark-ready evidence). A Streamlit dashboard, a live
+monitor with Windows pop-ups and Discord/Slack alerts, and plain-English explanations from a local or cloud LLM
+tie it together.
 
 > Only capture traffic on networks you own or have permission to monitor, and only scan devices you own.
 
-![Overview tab](docs/overview.png)
+## Highlights (all measured, see Results)
+
+| | |
+|---|---|
+| **Detection lab** | 15 simulated attacks mapped to MITRE ATT&CK, replayed over 19 minutes of my real traffic through the live engine: **9 of 9 attacks caught, median 31 s**, 2 of 6 evasion variants; no false security alarm on the real background. The lab found 4 bugs (a false alarm, baseline poisoning in the data-theft check, a muted DDoS, slow-scan evasion), all fixed with tests. |
+| **ML on two datasets** | XGBoost on CIC-IDS2017 + CSE-CIC-IDS2018 (6.4 million flows): **99.93% of attacks detected, 0.64% false alarms** on 1.87 million held-out flows; 0 false alarms on my own 1,915 normal flows. Cross-dataset tests (44% / 30%) show why a trust layer is needed. |
+| **JA4 TLS fingerprints** | Identical to Wireshark on **34 of 34** live handshakes, after fixing Chrome's two-packet post-quantum ClientHello. |
+| **Data theft under packet loss** | A 60 MB upload measured as **60.1 MB** from TCP sequence numbers although the live capture caught one packet in six; `fastcap.py` (dumpcap) catches all 46,089. |
+| **Engineering** | 230 automated tests (Windows + Linux CI), safe model format (no pickle), every response reversible, private addresses masked before anything leaves the PC. |
+
+![Detection lab: time to detect per attack](docs/detectlab.png)
+
+**Contents:** [What it does](#what-it-does) · [Quick start](#quick-start-windows) ·
+[Live monitoring](#live-monitoring) · [Detection lab](#detection-lab-does-it-actually-catch-attacks) ·
+[Results](#results) · [Limitations](#limitations) · [Files](#files) · Full write-up from scratch, with every
+mistake and fix: [Network_Analyzer_From_Scratch_v2.pdf](Network_Analyzer_From_Scratch_v2.pdf)
 
 ## What it does
 
@@ -24,10 +47,14 @@ dashboard ties it together, with optional plain-English explanations from a loca
 | **Attack response** | Per alert: block the attacker in Windows Firewall, pin the router's MAC after ARP spoofing, name the program, and write an incident report with the evidence. Recommend-only by default; blocks expire and can be undone. |
 | **Programs and blocklists** | Which program on this PC owns each connection (live captures), and alerts when this PC talks to an address on a threat-intelligence blocklist (botnet servers, criminal IP ranges, malware and phishing sites, or your own list). |
 | **LAN security** | New devices on your network (remembered between runs), **ARP spoofing** (one IP claimed by two devices) and **LAN sweeps** (one device probing many others), with vendor names from the MAC address. |
-| **ML flow classifier** | Flow features extracted from my own captures; Random Forest and XGBoost trained on CIC-IDS2017 and evaluated on my own traffic. |
+| **ML flow classifier** | Flow features extracted from my own captures; XGBoost trained on CIC-IDS2017 + CSE-CIC-IDS2018 (Random Forest compared), evaluated across datasets and on my own traffic, stored in a safe format (no pickle). |
 | **Trust layer ("where is it wrong")** | Every alert gets a reliability rating and the reasons to doubt it: fragment, very short, model unsure, unlike the training data, or driven by one suspicious feature (counterfactual: "if this feature were typical, confidence drops by 0.70"). A health panel lists problems on our side, with evidence and a fix or status. |
 | **Review loop** | Mark alerts as normal traffic or a real attack; reviews are stored with the flow's features for later retraining. |
 | **Live monitor + alerts** | `monitor.py` captures continuously into rotating, size-capped files, re-runs the rules (and optionally the ML model, gated by the trust layer) on the last 5 minutes every 30 s, and alerts by console, Windows notification, a log the dashboard shows, and/or a Discord/Slack webhook. Each problem alerts once per cooldown; an allowlist mutes hosts, domains or rules you have checked. |
+| **Data theft, blind spots, your normal** | Large uploads per program (counted from TCP sequence numbers, so dropped packets still count), encrypted DNS and VPNs named as blind spots, and an anomaly model learned from this PC's own traffic. |
+| **TLS fingerprints and evidence** | JA4 fingerprints of every TLS client (verified against Wireshark), and a Wireshark-ready `evidence.pcap` in every incident folder. |
+| **Everyday use** | Connection-quality history as evidence for your provider, a daily digest, start with Windows, one-page shareable reports (SHA-256 of the capture, addresses masked), a model-drift check, and a zero-drop capture mode for fast lines. |
+| **Detection lab** | Simulated attacks mapped to MITRE ATT&CK, replayed over real traffic through the live engine to measure coverage and time to detect; writes an ATT&CK Navigator layer. |
 | **Dashboard** | Overview, Latency & DNS, Threat detection (ML), Packet inspector, Findings, Live alerts. Live view by following a CSV that the analyzer or monitor is writing. |
 | **AI explanations** | "Explain this finding / capture" using a local Ollama model (a custom model built from `Modelfile`) or the Claude API. Nothing is sent until you click, and you can preview the exact text first. Private LAN addresses are masked; public IPs and server names are not, so with the Claude backend they are sent to Anthropic (use Ollama to keep everything local). |
 
@@ -599,7 +626,7 @@ mostly wrong (ordinary-looking traffic). Its precision was 0.106. Training witho
 Bot precision went from 0.12 to 0.965; WebAttack is still weak (precision 0.23, only 876 test flows in both
 datasets together). The model was also trained with my own normal flows (the "adapt" step, weighted 20x); it
 made no measurable difference on held-out captures (0 false alarms with or without), so the gain comes from the
-second dataset. The previous model is kept as `models/flow_classifier_before_v2.joblib` to roll back. The port
+second dataset. The previous model is kept as `models/flow_classifier_before_v2.model.json` to roll back. The port
 scan of my router is still invisible to the model (all 1,024 probes benign): a scan is a pattern across flows,
 which the host-level rule catches.
 
